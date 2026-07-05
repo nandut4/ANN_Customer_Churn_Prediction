@@ -1,0 +1,33 @@
+training:
+
+  epochs: 100
+
+  batch_size: 32
+
+  learning_rate: 0.001
+
+  optimizer: adam
+
+  validation_split: 0.2
+
+model:
+
+  hidden_layers:
+
+    - 32
+
+    - 16
+
+  activation: relu
+
+  output_activation: sigmoid
+
+paths:
+
+  raw_data: data/raw/customer_churn.csv
+
+  processed_data: data/processed/
+
+  model_dir: artifacts/model/
+
+  scaler_dir: artifacts/scaler/

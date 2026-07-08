@@ -10,6 +10,14 @@ training:
 
   validation_split: 0.2
 
+
+data_ingestion:
+
+  test_size: 0.2
+
+  random_state: 42
+
+
 model:
 
   hidden_layers:
@@ -22,11 +30,12 @@ model:
 
   output_activation: sigmoid
 
+
 paths:
 
-  raw_data: data/raw/customer_churn.csv
+  raw_data: data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
 
-  processed_data: data/processed/
+  artifacts_dir: artifacts/
 
   model_dir: artifacts/model/
 

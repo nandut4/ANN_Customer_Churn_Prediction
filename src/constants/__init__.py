@@ -1,5 +1,5 @@
 from pathlib import Path
-import os
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 CONFIG_DIR = PROJECT_ROOT / "config"

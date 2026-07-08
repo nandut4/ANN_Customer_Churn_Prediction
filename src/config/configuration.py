@@ -1,10 +1,10 @@
+import sys
+
 from src.utils.common import read_yaml
 from src.utils.logger import logger
 from src.utils.exception import CustomException
-from src.entity.config_entity import *
+from src.entity.config_entity import DataIngestionConfig
 from src.constants import CONFIG_FILE_PATH
-
-import sys
 
 
 class ConfigurationManager:
@@ -12,28 +12,36 @@ class ConfigurationManager:
     def __init__(self):
 
         try:
-
-            logger.info("Loading Configuration File")
-
-            #self.config = read_yaml("config/config.yaml")
+            logger.info("Loading configuration file...")
 
             self.config = read_yaml(CONFIG_FILE_PATH)
 
-            logger.info("Configuration Loaded Successfully")
+            logger.info("Configuration loaded successfully.")
 
         except Exception as e:
-
             raise CustomException(e, sys)
 
     def get_data_ingestion_config(self):
 
-        config = DataIngestionConfig(
+        try:
 
-            raw_data_path=self.config["paths"]["raw_data"],
+            logger.info("Creating Data Ingestion Configuration")
 
-            train_data_path="artifacts/train.csv",
+            data_ingestion_config = DataIngestionConfig(
 
-            test_data_path="artifacts/test.csv"
-        )
+                raw_data_path=self.config["paths"]["raw_data"],
 
-        return config
+                artifacts_dir=self.config["paths"]["artifacts_dir"],
+
+                test_size=self.config["data_ingestion"]["test_size"],
+
+                random_state=self.config["data_ingestion"]["random_state"]
+
+            )
+
+            logger.info("Data Ingestion Configuration created successfully.")
+
+            return data_ingestion_config
+
+        except Exception as e:
+            raise CustomException(e, sys)
